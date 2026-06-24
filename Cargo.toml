@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 license = "MIT OR LGPL-3.0"
 authors = ["Jesse Smith <jesses2025smith@gmail.com>"]
-description = "DoCAN client and server implement."
+description = "UDS client and server trait."
 homepage = "https://github.com/jesses2025smith/uds-trait"
 repository = "https://github.com/jesses2025smith/uds-trait"
 keywords = [
@@ -14,8 +14,8 @@ keywords = [
 
 [dependencies]
 async-trait = "0.1"
-iso14229-1 = { version = "0.1", path = "../iso-std-rs/iso14229-1" }
-iso15765-2 = { version = "0.1", default-features = false, path = "../iso-std-rs/iso15765-2" }
+iso14229-1 = { version = "0.1", default-features = false }
+iso15765-2 = { version = "0.1", default-features = false }
 
 [features]
 default = ["can2004", "std2020"]
