@@ -1,0 +1,30 @@
+[package]
+name = "uds-trait"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR LGPL-3.0"
+authors = ["Jesse Smith <jesses2025smith@gmail.com>"]
+description = "DoCAN client and server implement."
+homepage = "https://github.com/jesses2025smith/uds-trait"
+repository = "https://github.com/jesses2025smith/uds-trait"
+keywords = [
+    "automotive",
+    "UDS"
+]
+
+[dependencies]
+async-trait = "0.1"
+iso14229-1 = { version = "0.1", path = "../iso-std-rs/iso14229-1" }
+iso15765-2 = { version = "0.1", default-features = false, path = "../iso-std-rs/iso15765-2" }
+
+[features]
+default = ["can2004", "std2020"]
+
+can2004 = ["iso15765-2/can", "iso15765-2/std2004"]
+can2016 = ["iso15765-2/can", "iso15765-2/std2016"]
+client = []
+server = []
+std2006 = ["iso14229-1/std2006"]
+std2013 = ["iso14229-1/std2013"]
+std2020 = ["iso14229-1/std2020"]
+session-data-check = ["iso14229-1/session-data-check"]
