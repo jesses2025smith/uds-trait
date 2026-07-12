@@ -1,9 +1,8 @@
+use crate::UdsLayer;
 use iso14229_1::{request, response, utils::U24, *};
 
 #[async_trait::async_trait]
-pub trait Client {
-    type Error;
-
+pub trait Client: UdsLayer {
     async fn add_data_identifier(&self, did: DataIdentifier, length: usize);
     async fn remove_data_identifier(&self, did: DataIdentifier);
 

@@ -1,9 +1,8 @@
+use crate::UdsLayer;
 use iso14229_1::{request::Request, *};
 
 #[async_trait::async_trait]
-pub trait Server {
-    type Error;
-
+pub trait Server: UdsLayer {
     async fn service_forever(&mut self, interval_us: u64);
     async fn service_stop(&mut self);
 
