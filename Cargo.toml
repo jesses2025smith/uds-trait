@@ -14,8 +14,8 @@ keywords = [
 
 [dependencies]
 async-trait = "0.1"
-iso14229-1 = { version = "0.1", default-features = false }
-iso15765-2 = { version = "0.1", default-features = false }
+iso14229-1 = { version = "0.1", default-features = false, git = "https://github.com/jesses2025smith/iso-std-rs", branch = "develop", package = "iso14229-1" }
+iso15765-2 = { version = "0.1", default-features = false, git = "https://github.com/jesses2025smith/iso-std-rs", branch = "develop", package = "iso15765-2" }
 
 [features]
 default = ["can2004", "std2020"]
